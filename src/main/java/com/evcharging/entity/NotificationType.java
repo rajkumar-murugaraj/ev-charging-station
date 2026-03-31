@@ -1,0 +1,14 @@
+package com.evcharging.entity;
+
+public enum NotificationType {
+    BOOKING_CONFIRMED,
+    BOOKING_CANCELLED,
+    BOOKING_REMINDER,
+    BOOKING_COMPLETED,
+    PAYMENT_SUCCESS,
+    PAYMENT_FAILED,
+    PRICE_DROP,
+    SLOT_AVAILABLE,
+    REVIEW_RECEIVED,
+    SYSTEM
+}
