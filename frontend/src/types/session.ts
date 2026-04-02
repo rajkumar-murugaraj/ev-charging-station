@@ -20,3 +20,13 @@ export interface ChargingSessionResponse {
   startedAt: string;
   endedAt?: string;
 }
+
+export interface SessionProgressUpdate {
+  id: number;
+  currentBatteryPercent: number;
+  targetBatteryPercent: number;
+  energyDeliveredKwh: number;
+  costAccumulated: number;
+  estimatedMinutesRemaining: number;
+  status: SessionStatus;
+}

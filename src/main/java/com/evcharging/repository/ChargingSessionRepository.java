@@ -16,4 +16,7 @@ public interface ChargingSessionRepository extends JpaRepository<ChargingSession
     List<ChargingSession> findByUserIdAndStatus(Long userId, SessionStatus status);
 
     Optional<ChargingSession> findBySlotIdAndStatus(Long slotId, SessionStatus status);
+
+    @EntityGraph(attributePaths = {"slot", "station"})
+    List<ChargingSession> findByStatus(SessionStatus status);
 }

@@ -49,13 +49,16 @@ public class ChargingSessionService {
         session.setStatus(SessionStatus.STOPPED);
         session.setEndedAt(LocalDateTime.now());
 
-        long minutes = Duration.between(session.getStartedAt(), session.getEndedAt()).toMinutes();
-        double hours = minutes / 60.0;
-        BigDecimal pricePerHour = session.getSlot().getPricePerHour();
-        session.setCostAccumulated(pricePerHour.multiply(BigDecimal.valueOf(hours)));
-        double batteryGain = Math.min(hours * 20, session.getTargetBatteryPercent() - session.getStartBatteryPercent());
-        session.setCurrentBatteryPercent(session.getStartBatteryPercent() + Math.max(0, batteryGain));
-        session.setEnergyDeliveredKwh(hours * 7.0);
+        // If progress service hasn't updated yet, calculate final values
+        if (session.getEnergyDeliveredKwh() == null || session.getEnergyDeliveredKwh() == 0.0) {
+            long minutes = Duration.between(session.getStartedAt(), session.getEndedAt()).toMinutes();
+            double hours = minutes / 60.0;
+            BigDecimal pricePerHour = session.getSlot().getPricePerHour();
+            session.setCostAccumulated(pricePerHour.multiply(BigDecimal.valueOf(hours)));
+            double batteryGain = Math.min(hours * 20, session.getTargetBatteryPercent() - session.getStartBatteryPercent());
+            session.setCurrentBatteryPercent(session.getStartBatteryPercent() + Math.max(0, batteryGain));
+            session.setEnergyDeliveredKwh(hours * 7.0);
+        }
 
         return mapToResponse(sessionRepository.save(session));
     }
