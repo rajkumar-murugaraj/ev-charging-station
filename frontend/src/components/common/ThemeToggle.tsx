@@ -3,7 +3,11 @@ import { useEffect, useState } from 'react';
 
 export default function ThemeToggle() {
   const [dark, setDark] = useState(() => {
-    if (typeof window !== 'undefined') return localStorage.getItem('theme') === 'dark';
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('theme');
+      if (stored) return stored === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
     return false;
   });
 

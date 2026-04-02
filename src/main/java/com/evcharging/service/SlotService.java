@@ -11,6 +11,7 @@ import com.evcharging.exception.ResourceNotFoundException;
 import com.evcharging.exception.UnauthorizedException;
 import com.evcharging.repository.ChargingSlotRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,11 +20,13 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class SlotService {
 
     private final ChargingSlotRepository slotRepository;
     private final StationService stationService;
     private final SlotAvailabilityService availabilityService;
+    private final WaitlistService waitlistService;
 
     @Transactional
     @CacheEvict(value = "stations", allEntries = true)
@@ -96,6 +99,14 @@ public class SlotService {
         slot.setStatus(status);
         slotRepository.save(slot);
         availabilityService.broadcastSlotUpdate(slot.getStation().getId(), mapToResponse(slot));
+
+        if (status == SlotStatus.AVAILABLE) {
+            try {
+                waitlistService.notifyWaitlistForStation(slot.getStation().getId(), slot.getChargerType());
+            } catch (Exception e) {
+                log.warn("Failed to notify waitlist for station {}: {}", slot.getStation().getId(), e.getMessage());
+            }
+        }
     }
 
     public ChargingSlot getSlotEntity(Long slotId) {

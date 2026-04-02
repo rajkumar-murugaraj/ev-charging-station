@@ -1,0 +1,13 @@
+{
+  "name": "EV Charging Station",
+  "short_name": "EV Charge",
+  "description": "Find, book, and charge your electric vehicle at thousands of stations nationwide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

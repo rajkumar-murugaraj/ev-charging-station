@@ -6,6 +6,7 @@ import Input from '../../components/ui/Input';
 import Button from '../../components/ui/Button';
 import { RoutePlanResponse } from '../../types';
 import { MapPinIcon, BoltIcon } from '@heroicons/react/24/solid';
+import StationMap from '../../components/station/StationMap';
 
 export default function RoutePlannerPage() {
   const { location } = useGeolocation();
@@ -95,6 +96,34 @@ export default function RoutePlannerPage() {
               ))}
             </div>
           </Card>
+        )}
+
+        {result && (
+          <div className="lg:col-span-2 animate-fade-in-up animate-stagger-2">
+            <Card className="p-6">
+              <h2 className="font-semibold text-gray-900 mb-4">Route Map</h2>
+              <div className="h-[400px] rounded-xl overflow-hidden border border-gray-200">
+                <StationMap
+                  stations={[]}
+                  center={[Number(form.startLatitude) || 20.5937, Number(form.startLongitude) || 78.9629]}
+                  zoom={6}
+                  showUserLocation={false}
+                  className="h-full w-full relative"
+                />
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {result.stops.map((stop, i) => (
+                  <span key={i} className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium ${
+                    stop.type === 'START' ? 'bg-blue-100 text-blue-700' :
+                    stop.type === 'DESTINATION' ? 'bg-red-100 text-red-700' :
+                    'bg-green-100 text-green-700'
+                  }`}>
+                    {i + 1}. {stop.type === 'START' ? 'Start' : stop.type === 'DESTINATION' ? 'End' : stop.stationName}
+                  </span>
+                ))}
+              </div>
+            </Card>
+          </div>
         )}
       </div>
     </div>

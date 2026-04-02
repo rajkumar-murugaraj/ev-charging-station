@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   html {
@@ -360,3 +361,24 @@
 .marker-pulse {
   animation: markerGlow 2s ease-in-out infinite;
 }
+
+/* ── Dark mode base ──────────────────────────── */
+.dark body, .dark { background-color: #0f172a; color: #e2e8f0; }
+.dark .bg-white { background-color: #1e293b !important; }
+.dark .bg-gray-50, .dark .bg-gray-50\/80 { background-color: #1e293b !important; }
+.dark .bg-gray-100 { background-color: #334155 !important; }
+.dark .border-gray-200, .dark .border-gray-100 { border-color: #334155 !important; }
+.dark .text-gray-900 { color: #f1f5f9 !important; }
+.dark .text-gray-800 { color: #e2e8f0 !important; }
+.dark .text-gray-700 { color: #cbd5e1 !important; }
+.dark .text-gray-600 { color: #94a3b8 !important; }
+.dark .text-gray-500 { color: #94a3b8 !important; }
+.dark .text-gray-400 { color: #64748b !important; }
+.dark .shadow-sm, .dark .shadow-md { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3) !important; }
+.dark input, .dark select, .dark textarea { background-color: #1e293b; color: #e2e8f0; border-color: #475569; }
+.dark input::placeholder { color: #64748b; }
+.dark .bg-white.rounded-xl, .dark .bg-white.rounded-2xl { background-color: #1e293b !important; }
+.dark table thead { background-color: #1e293b !important; }
+.dark table tbody tr { border-color: #334155 !important; }
+.dark table tbody tr:hover { background-color: #334155 !important; }
+.dark .divide-gray-100 > * + * { border-color: #334155 !important; }

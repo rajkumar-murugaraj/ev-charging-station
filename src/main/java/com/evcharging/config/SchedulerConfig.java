@@ -19,6 +19,7 @@ import java.util.List;
 
 @Component
 @EnableScheduling
+@org.springframework.scheduling.annotation.EnableAsync
 @RequiredArgsConstructor
 @Slf4j
 public class SchedulerConfig {

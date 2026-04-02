@@ -20,7 +20,12 @@ const QUICK_SUGGESTIONS = [
 export default function ChatWidget() {
   const { isAuthenticated } = useAuthStore();
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(() => {
+    try {
+      const saved = localStorage.getItem('ev-chat-history');
+      return saved ? JSON.parse(saved) : [];
+    } catch { return []; }
+  });
   const [input, setInput] = useState('');
   const chat = useChat();
   const { location } = useGeolocation();
@@ -28,6 +33,10 @@ export default function ChatWidget() {
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
+  useEffect(() => {
+    try { localStorage.setItem('ev-chat-history', JSON.stringify(messages)); } catch {}
   }, [messages]);
 
   if (!isAuthenticated) return null;
@@ -53,6 +62,7 @@ export default function ChatWidget() {
   const handleClear = () => {
     aiApi.clearChatHistory();
     setMessages([]);
+    localStorage.removeItem('ev-chat-history');
   };
 
   return (

@@ -1,51 +1,58 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { Suspense, lazy } from 'react';
 import { useAuthStore } from './stores/authStore';
 import { Role } from './types';
 import PublicLayout from './components/layout/PublicLayout';
 import DashboardLayout from './components/layout/DashboardLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import Spinner from './components/ui/Spinner';
 
-// Public pages
-import HomePage from './pages/public/HomePage';
-import StationListPage from './pages/public/StationListPage';
-import StationDetailPage from './pages/public/StationDetailPage';
-import LoginPage from './pages/public/LoginPage';
-import RegisterPage from './pages/public/RegisterPage';
-import CompareStationsPage from './pages/public/CompareStationsPage';
+// Lazy-loaded pages for code splitting
+const HomePage = lazy(() => import('./pages/public/HomePage'));
+const StationListPage = lazy(() => import('./pages/public/StationListPage'));
+const StationDetailPage = lazy(() => import('./pages/public/StationDetailPage'));
+const LoginPage = lazy(() => import('./pages/public/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/public/RegisterPage'));
+const CompareStationsPage = lazy(() => import('./pages/public/CompareStationsPage'));
 
-// User pages
-import DashboardPage from './pages/user/DashboardPage';
-import MyBookingsPage from './pages/user/MyBookingsPage';
-import BookingDetailPage from './pages/user/BookingDetailPage';
-import ProfilePage from './pages/user/ProfilePage';
-import RoutePlannerPage from './pages/user/RoutePlannerPage';
-import BatteryHealthPage from './pages/user/BatteryHealthPage';
-import FavoritesPage from './pages/user/FavoritesPage';
-import VehiclesPage from './pages/user/VehiclesPage';
-import WaitlistPage from './pages/user/WaitlistPage';
-import ChargingSessionPage from './pages/user/ChargingSessionPage';
-import LoyaltyPage from './pages/user/LoyaltyPage';
-import FleetPage from './pages/user/FleetPage';
+const DashboardPage = lazy(() => import('./pages/user/DashboardPage'));
+const MyBookingsPage = lazy(() => import('./pages/user/MyBookingsPage'));
+const BookingDetailPage = lazy(() => import('./pages/user/BookingDetailPage'));
+const ProfilePage = lazy(() => import('./pages/user/ProfilePage'));
+const RoutePlannerPage = lazy(() => import('./pages/user/RoutePlannerPage'));
+const BatteryHealthPage = lazy(() => import('./pages/user/BatteryHealthPage'));
+const FavoritesPage = lazy(() => import('./pages/user/FavoritesPage'));
+const VehiclesPage = lazy(() => import('./pages/user/VehiclesPage'));
+const WaitlistPage = lazy(() => import('./pages/user/WaitlistPage'));
+const ChargingSessionPage = lazy(() => import('./pages/user/ChargingSessionPage'));
+const LoyaltyPage = lazy(() => import('./pages/user/LoyaltyPage'));
+const FleetPage = lazy(() => import('./pages/user/FleetPage'));
 
-// Owner pages
-import OwnerDashboardPage from './pages/owner/OwnerDashboardPage';
-import StationManagePage from './pages/owner/StationManagePage';
-import SlotManagePage from './pages/owner/SlotManagePage';
-import StationBookingsPage from './pages/owner/StationBookingsPage';
-import AnalyticsPage from './pages/owner/AnalyticsPage';
-import RevenuePage from './pages/owner/RevenuePage';
-import BookingCalendarPage from './pages/owner/BookingCalendarPage';
-import MaintenancePage from './pages/owner/MaintenancePage';
+const OwnerDashboardPage = lazy(() => import('./pages/owner/OwnerDashboardPage'));
+const StationManagePage = lazy(() => import('./pages/owner/StationManagePage'));
+const SlotManagePage = lazy(() => import('./pages/owner/SlotManagePage'));
+const StationBookingsPage = lazy(() => import('./pages/owner/StationBookingsPage'));
+const AnalyticsPage = lazy(() => import('./pages/owner/AnalyticsPage'));
+const RevenuePage = lazy(() => import('./pages/owner/RevenuePage'));
+const BookingCalendarPage = lazy(() => import('./pages/owner/BookingCalendarPage'));
+const MaintenancePage = lazy(() => import('./pages/owner/MaintenancePage'));
 
-// Admin pages
-import AdminDashboardPage from './pages/admin/AdminDashboardPage';
-import UserManagementPage from './pages/admin/UserManagementPage';
-import PlatformAnalyticsPage from './pages/admin/PlatformAnalyticsPage';
-import AuditLogPage from './pages/admin/AuditLogPage';
-import RateLimitPage from './pages/admin/RateLimitPage';
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'));
+const UserManagementPage = lazy(() => import('./pages/admin/UserManagementPage'));
+const PlatformAnalyticsPage = lazy(() => import('./pages/admin/PlatformAnalyticsPage'));
+const AuditLogPage = lazy(() => import('./pages/admin/AuditLogPage'));
+const RateLimitPage = lazy(() => import('./pages/admin/RateLimitPage'));
 
-import NotFoundPage from './pages/NotFoundPage';
-import ChatWidget from './components/ai/ChatWidget';
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const ChatWidget = lazy(() => import('./components/ai/ChatWidget'));
+
+function PageLoader() {
+  return (
+    <div className="flex items-center justify-center min-h-[50vh]">
+      <Spinner />
+    </div>
+  );
+}
 
 function DashboardRedirect() {
   const { user } = useAuthStore();
@@ -57,6 +64,7 @@ function DashboardRedirect() {
 export default function App() {
   return (
     <>
+    <Suspense fallback={<PageLoader />}>
     <Routes>
       {/* Public routes */}
       <Route element={<PublicLayout />}>
@@ -114,7 +122,10 @@ export default function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
-    <ChatWidget />
+    </Suspense>
+    <Suspense fallback={null}>
+      <ChatWidget />
+    </Suspense>
     </>
   );
 }
